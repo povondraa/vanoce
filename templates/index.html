@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Ozdob si svůj stromeček!</h2>
+
+<form method="GET" action="/">
+
+    <label>
+        <input type="checkbox" name="candles" value="on"
+        {% if candles %}checked{% endif %}>
+        Svíčky
+    </label>
+
+    <br>
+
+    <label>
+        <input type="checkbox" name="chain" value="on"
+        {% if chain %}checked{% endif %}>
+        Řetěz
+    </label>
+
+    <br>
+
+    <label>
+        <input type="checkbox" name="balls" value="on"
+        {% if balls %}checked{% endif %}>
+        Vánoční koule
+    </label>
+
+    <br><br>
+
+    <button type="submit">Ozdobit stromeček</button>
+
+</form>
+
+<hr>
+
+<div style="position: relative; display: inline-block;">
+
+    <img src="{{ url_for('static', filename='images/tree.jpg') }}"
+         width="300">
+
+    {% if candles %}
+    <img src="{{ url_for('static', filename='images/candles.png') }}"
+         style="position: absolute; top: 0; left: 0; width: 300px; z-index: 2;">
+    {% endif %}
+
+    {% if chain %}
+    <img src="{{ url_for('static', filename='images/chain.png') }}"
+         style="position: absolute; top: 0; left: 0; width: 300px; z-index: 3;">
+    {% endif %}
+
+    {% if balls %}
+    <img src="{{ url_for('static', filename='images/balls.png') }}"
+         style="position: absolute; top: 0; left: 0; width: 300px; z-index: 4;">
+    {% endif %}
+
+</div>
+
+{% endblock %}
